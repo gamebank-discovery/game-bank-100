@@ -1,5 +1,20 @@
 [
   {
+    "id": 168,
+    "title": "パプティーと京都さんぽ｜80スポット・10言語",
+    "category": "おでかけ・旅行",
+    "genre": "おでかけ・旅行",
+    "status": "published",
+    "type": "standalone",
+    "url": "https://paputy-kyoto-walk.okurin0515.chatgpt.site/",
+    "thumbnail": "https://paputy-kyoto-walk.okurin0515.chatgpt.site/paputy.png",
+    "emoji": "🍒",
+    "description": "清水寺から天橋立・伊根・美山まで、京都府内80スポットをご案内。写真・地図・10言語の音声、AR風カメラと訪問スタンプで京都さんぽを楽しもう。",
+    "listed": true,
+    "playable": true,
+    "hidden": false
+  },
+  {
     "id": 167,
     "title": "じぶん食堂クエスト｜料理でレベルアップ",
     "category": "暮らし・コーデ",
