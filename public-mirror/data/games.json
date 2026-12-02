@@ -1,5 +1,20 @@
 [
   {
+    "id": 167,
+    "title": "じぶん食堂クエスト｜料理でレベルアップ",
+    "category": "暮らし・コーデ",
+    "genre": "暮らし・コーデ",
+    "status": "published",
+    "type": "standalone",
+    "url": "https://jibun-shokudo-quest.okurin0515.chatgpt.site/",
+    "thumbnail": "https://jibun-shokudo-quest.okurin0515.chatgpt.site/assets/m055.webp",
+    "emoji": "🍱",
+    "description": "作った料理を写真で記録してレベルアップ。食費とバイト収入のやりくり、人件費込みの原価・売価を考える仮想店舗を楽しもう。写真と記録は利用ブラウザ内に保存。",
+    "listed": true,
+    "playable": true,
+    "hidden": false
+  },
+  {
     "id": 166,
     "title": "餃子職人 3D｜焼きたてオーダー",
     "category": "アクション",
