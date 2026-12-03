@@ -18,7 +18,11 @@ const genres = [
   ['アクション・レース', /アクション|レース|弾幕/],
   ['音楽・リズム', /音楽|リズム|ダンス/],
   ['暮らし・おでかけ', /暮らし|コーデ|旅行|おでかけ/],
-  ['バカゲー', /バカゲー/]
+  ['バカゲー', /バカゲー/],
+  ['物語・ノベル', /ノベル|インタラクティブフィクション/],
+  ['シューティング', /シューティング/],
+  ['戦略・ストラテジー', /ストラテジー|タワーディフェンス/],
+  ['ホラー', /ホラー/], ['サバイバル', /サバイバル/], ['学習', /学習/]
 ];
 const storageKey = 'gamebank.portal.saved.v1';
 let saved = new Set();
@@ -32,7 +36,8 @@ const colors = [
   ['#d8d6ed','#b5b1d1','💎'], ['#dfe9b9','#bbc892','🌱'], ['#fac7b6','#dfa795','🛡️'],
   ['#c4e3d9','#97c3b6','🧭'], ['#e9d7e6','#d2b5cc','🧩'], ['#ffe2ac','#dfc58f','🕹️'],
   ['#c8dfef','#a8bfd1','🎵'], ['#efdfbf','#d1bf9d','🗺️'], ['#f4d2c3','#ddb7a4','🎪'],
-  ['#d5e1d2','#afc4ad','🎮']
+  ['#e3d8e9','#bfb0c8','📖'], ['#cfdfed','#a9c3db','🚀'], ['#eddfc4','#cfbd95','♟️'],
+  ['#ddd5e7','#b1a5c6','👻'], ['#e9dfbd','#c6b981','⛺'], ['#daead2','#b2cba3','📚'], ['#d5e1d2','#afc4ad','🎮']
 ];
 const suggested = [
   'c:alchemist','b:146','c:pennant-race-online','c:gilded-hand','b:166','c:megufort','c:nostalgia-shotengai','b:151',
@@ -56,8 +61,9 @@ const editorial = {
   akindo:'旅先での生産と商売を楽しむ、商人が主役の冒険。',
   resuba:'懐かしのネットミームが手札になる、対戦カードゲーム。'
 };
-const sourceStates = Object.freeze({all:'すべて', creators:'クリエイター作品', bank:'GAME BANK作品', saved:'お気に入り'});
+const sourceStates = Object.freeze({all:'すべて', world:'世界のゲーム', creators:'ポチゲー掲載作', bank:'GAME BANK作品', saved:'お気に入り'});
 const query = byId('query'), genre = byId('genre'), shelf = byId('shelf');
+const place = byId('place'), language = byId('lang');
 let games = [], scope = 'all', limit = 24, filterWarning = '';
 const normalized = value => String(value || '').normalize('NFKC').toLocaleLowerCase('ja').trim();
 function destination(raw, internal = false) {
@@ -67,20 +73,22 @@ function destination(raw, internal = false) {
   } catch { /* Invalid catalog entry. */ }
   return '';
 }
-function prepare(item, origin) {
+function prepare(item, origin, event = null) {
   const isBank = origin === 'bank';
   const tags = isBank ? [item.category, item.genre].filter(Boolean) : item.tags;
   const facets = genres.filter(([, regex]) => regex.test(tags.join(' '))).map(([label]) => label);
   if (!facets.length) facets.push('その他');
   const author = isBank ? (item.author || 'GAME BANK') : item.author;
-  const blurb = isBank ? item.description : (editorial[item.id] || '');
+  const blurb = isBank ? item.description : (item.note || editorial[item.id] || '');
+  const languages = item.languages || [];
   const url = destination(item.url, isBank);
   if (!url) return null;
   return {
-    id:(isBank ? 'b:' : 'c:') + item.id, title:item.title, url, author, tags, facets, origin, blurb,
-    thumb:isBank && item.thumbnail?.startsWith('/') ? destination(item.thumbnail, true) : '',
+    id:({bank:'b:',creators:'c:',world:'w:'})[origin] + item.id, title:item.title, url, author, tags, facets, origin, blurb,
+    event, languages,
+    thumb:event && item.cover?.startsWith('https://img.itch.zone/') ? item.cover : isBank && item.thumbnail?.startsWith('/') ? destination(item.thumbnail, true) : '',
     emoji:isBank ? item.emoji : '', info:item.infoOnly ? 'https://pochi-games.com/pochi-game/portal/games/' + encodeURIComponent(item.id) : '',
-    keywords:normalized([item.title, author, ...tags, ...facets, blurb].join(' '))
+    keywords:normalized([item.title, author, ...tags, ...facets, blurb, event?.country, event?.region, event?.name, ...languages].join(' '))
   };
 }
 function setFavorite(button, game) {
@@ -107,7 +115,7 @@ function card(game) {
   art.append(element('span','illustration',game.emoji || icon));
   if (game.thumb) {
     const img = element('img','shot');
-    img.alt = ''; img.loading = 'lazy'; img.src = game.thumb;
+    img.alt = ''; img.referrerPolicy = 'no-referrer'; img.loading = 'lazy'; img.src = game.thumb;
     img.addEventListener('error',() => img.remove(),{once:true}); art.append(img);
   }
   const favorite = element('button','fav'); favorite.type='button';
@@ -120,17 +128,29 @@ function card(game) {
   });
   const inner = element('div','card-inner');
   const heading = element('h3');
+  heading.dir = 'auto';
   heading.append(link(game.title, game.info || game.url,'title'));
-  inner.append(element('span','kind',game.origin==='bank'?'GAME BANK作品':'クリエイター作品'),heading,element('p','author',game.author));
+  inner.append(element('span','kind',game.event ? game.event.country + 'のゲームジャム' : (game.origin==='bank'?'GAME BANK作品':'クリエイター作品')),heading,element('p','author',game.author));
   const detail = game.blurb || game.tags.slice(0,3).map(tag => '#' + tag).join('　');
   if (detail) inner.append(element('p','blurb',detail));
+  if (game.event) {
+    const source = link(game.event.name, game.event.url, 'jam-link');
+    source.setAttribute('aria-label','出展イベント ' + game.event.name);
+    inner.append(source);
+    if (game.languages.length) inner.append(element('span','game-lang',game.languages.join('・')));
+  }
   const foot=element('div','card-foot');
-  foot.append(element('span','genre-tag', game.info ? '接続状況を確認中' : game.facets[0]),link(game.info ? '作品情報を見る' : (game.origin==='creators' ? '公式で遊ぶ':'作品を開く'),game.info || game.url,'play'));
+  foot.append(element('span','genre-tag', game.info ? '接続状況を確認中' : game.facets[0]),link(game.info ? '作品情報を見る' : (game.event ? '作者のページで遊ぶ' : game.origin==='creators' ? '公式で遊ぶ' : '作品を開く'),game.info || game.url,'play'));
   inner.append(foot);article.append(art, favorite, inner);return article;
 }
 function currentMatches() {
   const words = normalized(query.value).split(/\s+/).filter(Boolean);
-  return games.filter(game => (scope==='all'||scope===game.origin||(scope==='saved'&&saved.has(game.id))) && (!genre.value||game.facets.includes(genre.value)) && words.every(w => game.keywords.includes(w)));
+  return games.filter(game => {
+    const inScope = scope === 'all' || scope === game.origin || (scope === 'saved' && saved.has(game.id));
+    const inPlace = !place.value || game.event?.country === place.value || game.event?.region === place.value;
+    return inScope && inPlace && (!genre.value || game.facets.includes(genre.value)) &&
+      (!language.value || game.languages.includes(language.value)) && words.every(w => game.keywords.includes(w));
+  });
 }
 function paint() {
   const matches = currentMatches();
@@ -139,7 +159,8 @@ function paint() {
   notice.textContent = filterWarning || (matches.length ? '' : scope==='saved' && !saved.size ? 'カードのハートを押すと、ここにお気に入りが並びます。' : '条件に合う作品がありません。検索語やジャンルを変えてみてください。');
   notice.hidden = !notice.textContent;
   shelf.replaceChildren(...matches.slice(0,limit).map(card));
-  byId('clear').hidden = !query.value && !genre.value && scope==='all';
+  byId('clear').hidden = !query.value && !genre.value && !place.value && !language.value && scope==='all';
+  byId('world-note').hidden = !(scope==='world' || place.value || language.value);
   const more=byId('more');more.hidden = matches.length <= limit;
   more.textContent = 'もっと見る（残り' + Math.max(0,matches.length-limit) + '作品）';
   document.querySelectorAll('[data-scope]').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.scope === scope)));
@@ -149,6 +170,8 @@ function readFilters() {
   query.value = p.get('q') || '';
   genre.value = p.get('genre') || '';
   if (!genre.value) genre.value = '';
+  place.value = p.get('place') || '';
+  language.value = p.get('lang') || '';
   const value=p.get('scope');
   scope=Object.hasOwn(sourceStates,value) ? value : 'all';
   limit=24;
@@ -156,34 +179,66 @@ function readFilters() {
 function change() {
   limit=24;
   const url=new URL(location.href);
-  for (const [k,v] of [['q',query.value.trim()],['genre',genre.value],['scope',scope==='all' ? '' : scope]]) {
+  for (const [k,v] of [['q',query.value.trim()],['genre',genre.value],['place',place.value],['lang',language.value],['scope',scope==='all' ? '' : scope]]) {
     if (v) url.searchParams.set(k,v); else url.searchParams.delete(k);
   }
   history.replaceState(null,'',url);
   paint();
 }
-async function rows(path) {
+async function readJson(path) {
   const response=await fetch(path);
   if (!response.ok) throw new Error('カタログ取得失敗');
-  const data=await response.json();
+  return response.json();
+}
+async function rows(path) {
+  const data = await readJson(path);
   if (!Array.isArray(data)) throw new Error('カタログ形式エラー');
   return data;
 }
+async function worldCatalog() {
+  const data = await readJson('/portal/world.json');
+  return data.games.map(item => prepare(item, 'world', data.events[item.event])).filter(Boolean);
+}
+function addWorldFilters(world) {
+  const regions = new Map();
+  const languages = new Set();
+  for (const game of world) {
+    const {region, country} = game.event;
+    if (!regions.has(region)) regions.set(region,new Set());
+    regions.get(region).add(country);
+    game.languages.forEach(value => languages.add(value));
+  }
+  for (const [region,countries] of [...regions].sort(([a],[b]) => a.localeCompare(b,'ja'))) {
+    const group = document.createElement('optgroup');
+    group.label = region;
+    group.append(new Option(region+'全体',region));
+    for (const country of [...countries].sort((a,b)=>a.localeCompare(b,'ja'))) group.append(new Option(country,country));
+    place.append(group);
+  }
+  for (const value of [...languages].sort((a,b)=>a.localeCompare(b,'ja'))) language.add(new Option(value,value));
+}
 async function start() {
-  const [bank,creators] = await Promise.allSettled([rows('/data/games.json'),rows('/portal/creators.json')]);
+  const [bank,creators,international] = await Promise.allSettled([rows('/data/games.json'),rows('/portal/creators.json'),worldCatalog()]);
   const own=bank.status==='fulfilled' ? bank.value.filter(g => g.listed && g.playable && !g.hidden && g.url).map(g=>prepare(g,'bank')) : [];
   const other=creators.status==='fulfilled' ? creators.value.map(g=>prepare(g,'creators')) : [];
-  const order=new Map(suggested.map((id,index)=>[id,index]));
-  games=[...own,...other].filter(Boolean).sort((a,b)=>(order.get(a.id)??999)-(order.get(b.id)??999) || a.title.localeCompare(b.title,'ja'));
-  if (bank.status==='rejected'||creators.status==='rejected') filterWarning = '一部の作品を読み込めませんでした。ページを再読み込みしてください。';
+  const world = international.status==='fulfilled' ? international.value : [];
+  const firstPicks = suggested.flatMap((id,i) => world[i] ? [world[i].id,id] : [id]);
+  const order = new Map(firstPicks.map((id,i)=>[id,i]));
+  games=[...own,...other,...world].filter(Boolean).sort((a,b)=>(order.get(a.id)??order.size)-(order.get(b.id)??order.size) || a.title.localeCompare(b.title,'ja'));
+  addWorldFilters(world);
+  if ([bank,creators,international].some(result => result.status==='rejected')) filterWarning = '一部の作品を読み込めませんでした。ページを再読み込みしてください。';
   for (const name of [...genres.map(([name])=>name),'その他']) if (games.some(g=>g.facets.includes(name))) genre.add(new Option(name,name));
   readFilters(); paint();
 }
 byId('filters').addEventListener('submit',e=>{ e.preventDefault();change(); });
 query.addEventListener('input',change);genre.addEventListener('change',change);
-byId('sources').addEventListener('click',e=>{const b=e.target.closest('[data-scope]');if (b) {scope=b.dataset.scope;change();}});
-byId('clear').addEventListener('click',()=>{query.value='';genre.value='';scope='all';change();query.focus();});
-byId('saved-link').addEventListener('click',e=>{e.preventDefault();scope='saved';query.value='';genre.value='';change();byId('discover').scrollIntoView();});
+for (const control of [place,language]) control.addEventListener('change',()=>{
+  if (control.value && !['world','all','saved'].includes(scope)) scope='world';
+  change();
+});
+byId('sources').addEventListener('click',e=>{const b=e.target.closest('[data-scope]');if (b) {scope=b.dataset.scope;if (scope==='creators' || scope==='bank') {place.value='';language.value='';}change();}});
+byId('clear').addEventListener('click',()=>{query.value='';genre.value='';place.value='';language.value='';scope='all';change();query.focus();});
+byId('saved-link').addEventListener('click',e=>{e.preventDefault();scope='saved';query.value='';genre.value='';place.value='';language.value='';change();byId('discover').scrollIntoView();});
 byId('more').addEventListener('click',()=>{const previous=limit;limit +=24;paint();shelf.children[previous]?.querySelector('a')?.focus({preventScroll:true});});
 window.addEventListener('popstate',()=>{readFilters();paint();});
 start().catch(()=>{byId('notice').hidden=false;byId('notice').textContent='作品を読み込めませんでした。再読み込みしてください。';});
