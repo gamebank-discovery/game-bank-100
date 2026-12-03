@@ -1,0 +1,40 @@
+name: GAME BANK 作品掲載・修正・取り下げ
+description: 運営が内容と公開先を確認してカタログに反映します。入力内容は公開されます。
+title: "【作品カタログ】"
+body:
+  - type: dropdown
+    id: request
+    attributes:
+      label: ご依頼
+      options:
+        - 新しい作品を掲載
+        - 掲載内容を修正
+        - 掲載を取り下げ
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: 作品名
+    validations:
+      required: true
+  - type: input
+    id: creator
+    attributes:
+      label: 作者名・チーム名
+    validations:
+      required: true
+  - type: input
+    id: official
+    attributes:
+      label: 公式の作品URL
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: ジャンル・紹介文・変更内容
+      description: 個人の連絡先や非公開情報は書かないでください。
+    validations:
+      required: true
