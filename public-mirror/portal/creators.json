@@ -1,0 +1,988 @@
+[
+  {
+    "id": "akindo",
+    "title": "商人紀行",
+    "author": "合同会社Paidia Entertainment",
+    "url": "https://akindo.paidia-entertainment.com/",
+    "tags": [
+      "RPG",
+      "商売",
+      "生産",
+      "冒険"
+    ]
+  },
+  {
+    "id": "alchemist",
+    "title": "あるけみすと",
+    "author": "ぷりけつ",
+    "url": "https://games-alchemist.com/",
+    "tags": [
+      "育成",
+      "RPG",
+      "FFA系"
+    ]
+  },
+  {
+    "id": "arkhomu",
+    "title": "方舟のホムンクルス",
+    "author": "方舟のホムンクルス",
+    "url": "https://arkhomu.com/",
+    "tags": [
+      "放置",
+      "育成",
+      "合成",
+      "ダンジョン",
+      "PvP",
+      "フリーマーケット"
+    ]
+  },
+  {
+    "id": "arsmagia",
+    "title": "ArsMagia",
+    "author": "海那",
+    "url": "https://arsmagia.com/",
+    "tags": [
+      "魔法",
+      "FFA系",
+      "RPG"
+    ]
+  },
+  {
+    "id": "asterveil-online",
+    "title": "アステルヴェイル・オンライン",
+    "author": "ussi",
+    "url": "https://asterveil-online.com/",
+    "tags": [
+      "MMORPG",
+      "ファンタジー",
+      "生産",
+      "農業"
+    ]
+  },
+  {
+    "id": "atparty2",
+    "title": "＠パーティーII 超リメイク",
+    "author": "ran",
+    "url": "https://ik1-204-75962.vs.sakura.ne.jp/",
+    "tags": [
+      "RPG",
+      "協力",
+      "交流",
+      "レイド",
+      "ドット絵",
+      "FFA系"
+    ]
+  },
+  {
+    "id": "avalon-realms",
+    "title": "avalon realms",
+    "author": "釈迦の耳に念仏",
+    "url": "https://www.avalon-realms.com/",
+    "tags": [
+      "AI TRPG",
+      "β版",
+      "ファンタジー"
+    ],
+    "infoOnly": true
+  },
+  {
+    "id": "ayakashi",
+    "title": "妖の育て屋",
+    "author": "ライナー",
+    "url": "https://game.akibaground.jp/ayakashi/",
+    "tags": [
+      "育成",
+      "放置",
+      "妖怪"
+    ]
+  },
+  {
+    "id": "battle-frontier",
+    "title": "BATTLE FRONTIRE",
+    "author": "おれおれお",
+    "url": "https://battle-frontier-six.vercel.app/game",
+    "tags": [
+      "バトル"
+    ]
+  },
+  {
+    "id": "battlesmith",
+    "title": "Battle Smith Adventure",
+    "author": "ふか",
+    "url": "https://battlesmithadventure.com/",
+    "tags": [
+      "ブラウザRPG",
+      "武具強化",
+      "育成",
+      "FFA系"
+    ]
+  },
+  {
+    "id": "black",
+    "title": "ブラック企業ライフ",
+    "author": "たくろー",
+    "url": "https://black-company.life/",
+    "tags": [
+      "育成",
+      "RPG",
+      "社畜",
+      "FFA系"
+    ]
+  },
+  {
+    "id": "bukatsu-online",
+    "title": "ブカツオンライン",
+    "author": "アトリエ廻り道",
+    "url": "https://bukatsu.online/",
+    "tags": [
+      "RPG",
+      "育成",
+      "ハクスラ風",
+      "インクリメンタル"
+    ]
+  },
+  {
+    "id": "castle-of-lost-light",
+    "title": "Castle of Lost Light",
+    "author": "つどラボ",
+    "url": "https://castleoflostlight.com/",
+    "tags": [
+      "RPG",
+      "ダンジョン探索",
+      "育成",
+      "カード"
+    ]
+  },
+  {
+    "id": "chibi",
+    "title": "チビクエbless",
+    "author": "ちびこん",
+    "url": "https://b.chibiquest.net/",
+    "tags": [
+      "RPG"
+    ]
+  },
+  {
+    "id": "chibi-fantasy3",
+    "title": "チビファンタジー3",
+    "author": "ちびこん",
+    "url": "https://d.29g.net/",
+    "tags": [
+      "RPG",
+      "育成",
+      "街づくり",
+      "放置"
+    ]
+  },
+  {
+    "id": "chibidora-muso",
+    "title": "ちびドラ無双",
+    "author": "ぷにまる",
+    "url": "https://chibidora-muso.com/",
+    "tags": [
+      "放置",
+      "ハクスラ",
+      "RPG",
+      "クリッカー",
+      "育成",
+      "スマホ対応",
+      "ランキング",
+      "PvP"
+    ]
+  },
+  {
+    "id": "chibitown",
+    "title": "チビタウン-冒険者たちの街づくり",
+    "author": "ちびこん",
+    "url": "https://uho.ge-mu.net/",
+    "tags": [
+      "RPG",
+      "街づくり",
+      "サバイバルクラフト",
+      "協力"
+    ]
+  },
+  {
+    "id": "clustyle",
+    "title": "Clustyle（クラスタイル）",
+    "author": "そらね",
+    "url": "https://play.clustyle-game.workers.dev/",
+    "tags": [
+      "MMORPG",
+      "RPG",
+      "クラフト"
+    ]
+  },
+  {
+    "id": "cultists-with-gods-of-insane",
+    "title": "Cultists with Gods of Insane",
+    "author": "下手物喰らい",
+    "url": "https://cultists-with-gods-of-insane.web.app/",
+    "tags": [
+      "ダーク",
+      "育成",
+      "狂信者",
+      "邪神",
+      "神話生物",
+      "ハクスラ",
+      "ノベルゲーム",
+      "ゲームブック",
+      "繁体中文",
+      "English"
+    ]
+  },
+  {
+    "id": "daikaisen",
+    "title": "はこにわ大海戦",
+    "author": "大海戦",
+    "url": "https://daikaisen.jp/",
+    "tags": [
+      "箱庭",
+      "シミュレーション",
+      "海戦"
+    ]
+  },
+  {
+    "id": "dottalefantasia",
+    "title": "ドットテールファンタジア",
+    "author": "ドットテールファンタジア運営",
+    "url": "https://dottalefantasia.com/",
+    "tags": [
+      "RPG",
+      "ドット絵",
+      "育成",
+      "協力",
+      "対戦",
+      "放置",
+      "スマホ対応"
+    ]
+  },
+  {
+    "id": "dquest-tribute",
+    "title": "どこでもクエスト！トリビュート",
+    "author": "Sirona",
+    "url": "https://tribute.dquest.workers.dev/",
+    "tags": [
+      "RPG",
+      "冒険",
+      "交流",
+      "育成",
+      "レイド",
+      "ブラウザRPG"
+    ]
+  },
+  {
+    "id": "edo-online",
+    "title": "江戸オンライン",
+    "author": "たくろー",
+    "url": "https://ffa-edo.com/ja",
+    "tags": [
+      "ブラウザRPG",
+      "幕末",
+      "クリックバトル",
+      "育成",
+      "転生",
+      "FFA系",
+      "生産",
+      "江戸",
+      "歴史"
+    ]
+  },
+  {
+    "id": "elderglen",
+    "title": "ELDERGLEN（エルダーグレン）",
+    "author": "ELDERGLEN",
+    "url": "https://elderglen.net/",
+    "tags": [
+      "RPG",
+      "ダークファンタジー",
+      "領地経営",
+      "放置"
+    ]
+  },
+  {
+    "id": "endless-arms",
+    "title": "ENDLESS ARMS",
+    "author": "にこ太郎",
+    "url": "https://endlessarms.pages.dev",
+    "tags": [
+      "RPG",
+      "育成",
+      "PvP",
+      "協力",
+      "交流",
+      "スマホ対応"
+    ]
+  },
+  {
+    "id": "eternalmonsters",
+    "title": "Eternal Monsters",
+    "author": "faded",
+    "url": "https://eternalmonsters.com/",
+    "tags": [
+      "RPG",
+      "育成",
+      "配合",
+      "ダンジョン",
+      "ランキング",
+      "高難度",
+      "シンプル",
+      "スマホ対応"
+    ]
+  },
+  {
+    "id": "ffar",
+    "title": "FFA R.ver 2",
+    "author": "りゅー",
+    "url": "https://ffar2.com/login",
+    "tags": [
+      "RPG",
+      "育成",
+      "ファンタジー"
+    ]
+  },
+  {
+    "id": "fractal",
+    "title": "フラクタル・モザイク",
+    "author": "モンブラン",
+    "url": "https://fractal-mosaic-games.com/",
+    "tags": [
+      "開拓",
+      "探索",
+      "育成",
+      "ドット絵",
+      "βテスト",
+      "フラクタル・モザイク"
+    ],
+    "infoOnly": true
+  },
+  {
+    "id": "fukurotai",
+    "title": "ふくろの遠征隊",
+    "author": "MisumanProducts",
+    "url": "https://fukurotai.com/",
+    "tags": [
+      "RPG",
+      "探索",
+      "交流"
+    ]
+  },
+  {
+    "id": "getemono",
+    "title": "ゲテモノダンジョン",
+    "author": "下手物喰らい",
+    "url": "https://getemono-dungeon.web.app/",
+    "tags": [
+      "RPG",
+      "ダンジョン"
+    ]
+  },
+  {
+    "id": "gilded-hand",
+    "title": "GILDED HAND（ギルデッド・ハンド）",
+    "author": "ギルハン",
+    "url": "https://playgildedhand.com/",
+    "tags": [
+      "カードゲーム",
+      "ポーカー",
+      "ローグライク",
+      "戦略",
+      "デッキ構築"
+    ]
+  },
+  {
+    "id": "haifuru",
+    "title": "灰ふる街の冒険者たち",
+    "author": "明智",
+    "url": "https://haifuru.com/",
+    "tags": [
+      "FFA",
+      "CGIゲームリスペクト",
+      "やり込み"
+    ]
+  },
+  {
+    "id": "hero60rpg",
+    "title": "勇者60秒RPG",
+    "author": "ぷにまる",
+    "url": "https://hero60rpg.com/",
+    "tags": [
+      "RPG",
+      "育成",
+      "60秒",
+      "PvP",
+      "FFA",
+      "ハクスラ"
+    ]
+  },
+  {
+    "id": "hyakki",
+    "title": "百鬼国盗",
+    "author": "HonuLabs（ほぬらぼ）",
+    "url": "https://hyakki.honulabs.net/",
+    "tags": [
+      "戦略",
+      "育成",
+      "RPG",
+      "妖怪"
+    ]
+  },
+  {
+    "id": "imapuro",
+    "title": "今プロ",
+    "author": "今プロ",
+    "url": "https://imapuro.com/",
+    "tags": [
+      "シミュレーション",
+      "スポーツ",
+      "野球",
+      "育成"
+    ]
+  },
+  {
+    "id": "jimomon",
+    "title": "ジモモン",
+    "author": "ジモモン",
+    "url": "https://jimomon.jp/",
+    "tags": [
+      "育成",
+      "協力",
+      "交流",
+      "ランキング"
+    ]
+  },
+  {
+    "id": "leimiri-adventure",
+    "title": "レイミリ・アドベンチャー",
+    "author": "HIRO",
+    "url": "https://nodeflock.com/leimiri/",
+    "tags": [
+      "RPG",
+      "育成",
+      "クリックバトル",
+      "FFA系",
+      "ポメラニアン",
+      "相棒"
+    ]
+  },
+  {
+    "id": "lumina",
+    "title": "LUmiNA dungEON",
+    "author": "ゆーり",
+    "url": "https://lumina-dungeon.com/",
+    "tags": [
+      "RPG",
+      "FFA系",
+      "片手間",
+      "スマホ対応"
+    ]
+  },
+  {
+    "id": "majin",
+    "title": "魔神街のFFA",
+    "author": "ギアフリード",
+    "url": "https://majingai.com/",
+    "tags": [
+      "育成",
+      "RPG",
+      "FFA系"
+    ]
+  },
+  {
+    "id": "megudan",
+    "title": "メグダン",
+    "author": "ゲーム専務",
+    "url": "https://megu.day/",
+    "tags": [
+      "RPG",
+      "ハクスラ",
+      "オートバトル",
+      "ソロ"
+    ]
+  },
+  {
+    "id": "megufort",
+    "title": "メグルフォートレス",
+    "author": "sigu",
+    "url": "https://megufort.com/",
+    "tags": [
+      "ハクスラ",
+      "オートバトル",
+      "弾幕"
+    ]
+  },
+  {
+    "id": "meguruland",
+    "title": "メグルランド",
+    "author": "ゲーム専務",
+    "url": "https://meguruland.net/",
+    "tags": [
+      "RPG",
+      "生産",
+      "開拓"
+    ]
+  },
+  {
+    "id": "meket-night",
+    "title": "宵闇のメケット・ナイト",
+    "author": "negi-lab",
+    "url": "https://meket.negi-lab.com/",
+    "tags": [
+      "RPG",
+      "放置",
+      "探索",
+      "育成",
+      "スマホ対応"
+    ]
+  },
+  {
+    "id": "midnight-showdown",
+    "title": "Midnight Showdown",
+    "author": "そらね",
+    "url": "https://midnight-showdown.com/",
+    "tags": [
+      "RPG",
+      "オートバトル",
+      "モンスター育成",
+      "PvP",
+      "編成パズル",
+      "スマホ対応"
+    ]
+  },
+  {
+    "id": "mochi-mochi-adventure",
+    "title": "もちもちアドベンチャー",
+    "author": "ぷにまる",
+    "url": "https://mochi-mochi-adventure.com/",
+    "tags": [
+      "RPG",
+      "育成",
+      "ハクスラ",
+      "クリッカー"
+    ]
+  },
+  {
+    "id": "mybae",
+    "title": "MYBAE",
+    "author": "SPINE",
+    "url": "https://mybae.jp",
+    "tags": [
+      "ドール",
+      "コレクション",
+      "探索"
+    ]
+  },
+  {
+    "id": "mycryptgames",
+    "title": "MyCryptoGames",
+    "author": "bearko",
+    "url": "https://bearko.games/",
+    "tags": [
+      "シミュレーション",
+      "インクリメンタル",
+      "タワーディフェンス",
+      "ミニゲーム",
+      "スポーツ"
+    ]
+  },
+  {
+    "id": "mythcode",
+    "title": "MYTHCODE",
+    "author": "MYTHCODE",
+    "url": "https://mythcode.online/",
+    "tags": [
+      "バトル",
+      "AI",
+      "オートバトル",
+      "収集"
+    ]
+  },
+  {
+    "id": "nameless-depths",
+    "title": "Nameless Depths",
+    "author": "agamethat",
+    "url": "https://nd.agamethat.com/",
+    "tags": [
+      "RPG",
+      "ハクスラ",
+      "ローグライト",
+      "育成",
+      "ダンジョン探索"
+    ]
+  },
+  {
+    "id": "nextadventure",
+    "title": "NEXT ADVENTURE",
+    "author": "ryy",
+    "url": "https://next-adventure.jp/",
+    "tags": [
+      "育成",
+      "RPG",
+      "FFA系",
+      "AI",
+      "ドット絵",
+      "キャラメイク",
+      "ギルド",
+      "レイド"
+    ]
+  },
+  {
+    "id": "nisekue",
+    "title": "にせくえ",
+    "author": "ARPP",
+    "url": "https://game.arm203.org/auth",
+    "tags": [
+      "クッキークリッカー",
+      "無心",
+      "通勤・通学",
+      "モバイル対応"
+    ]
+  },
+  {
+    "id": "nordenquest",
+    "title": "ノルデンクエスト",
+    "author": "NordenQuest",
+    "url": "https://nordenquest.com/lp",
+    "tags": [
+      "RPG",
+      "ダンジョン探索",
+      "ハクスラ",
+      "育成",
+      "交流",
+      "AIイラスト",
+      "キャラメイク",
+      "ペット",
+      "ギルド",
+      "レイド",
+      "スマホ対応"
+    ]
+  },
+  {
+    "id": "nostalgia-shotengai",
+    "title": "ノスタルジア商店街",
+    "author": "ほろり",
+    "url": "https://nostalgia-shotengai.com",
+    "tags": [
+      "経営",
+      "クラフト",
+      "放置",
+      "レトロ"
+    ]
+  },
+  {
+    "id": "nuncof",
+    "title": "ぬんこふ（仮）！",
+    "author": "ぷりぬん",
+    "url": "https://nunnun.link/",
+    "tags": [
+      "RPG",
+      "探索",
+      "クラフト",
+      "レイド",
+      "交流"
+    ]
+  },
+  {
+    "id": "orb-cascade",
+    "title": "ORB CASCADE",
+    "author": "Cota",
+    "url": "https://orb-cascade.pages.dev/",
+    "tags": [
+      "ローグライト",
+      "物理",
+      "ビルド構築",
+      "デイリー",
+      "ハクスラ"
+    ]
+  },
+  {
+    "id": "pennant-race-online",
+    "title": "ペナントレースONLINE",
+    "author": "大海戦",
+    "url": "https://pennant-race-online.com/",
+    "tags": [
+      "スポーツ",
+      "シミュレーション",
+      "育成",
+      "野球",
+      "ペナントレース"
+    ]
+  },
+  {
+    "id": "petapeta",
+    "title": "ぺたぺたシール交換所（ぺたしー）",
+    "author": "星河テフ（ほしP）",
+    "url": "https://petapeta.space/",
+    "tags": [
+      "シール収集",
+      "クレーンゲーム",
+      "交換",
+      "コミュニティ"
+    ]
+  },
+  {
+    "id": "pixel",
+    "title": "ピクセルバトラー",
+    "author": "パパート",
+    "url": "https://papato.xsrv.jp/ncb/",
+    "tags": [
+      "番外編",
+      "カードバトル"
+    ]
+  },
+  {
+    "id": "pochique",
+    "title": "ポチットクエスト",
+    "author": "ぽちくえ",
+    "url": "https://pochitto-quest.com/",
+    "tags": [
+      "育成",
+      "RPG",
+      "FFA系"
+    ]
+  },
+  {
+    "id": "pochitto-monsters",
+    "title": "ポチットテイマーズ",
+    "author": "ぽちくえ",
+    "url": "https://pochitto-monsters.com/",
+    "tags": [
+      "RPG",
+      "育成",
+      "放置"
+    ]
+  },
+  {
+    "id": "pocket-fantasy",
+    "title": "ポケットファンタジー",
+    "author": "EverCode Inc.",
+    "url": "https://pokefan.app/landing",
+    "tags": [
+      "RPG",
+      "育成",
+      "ファンタジー",
+      "やり込み",
+      "モンスター配合",
+      "転職",
+      "レリック発掘",
+      "自動戦闘",
+      "基本ソロ"
+    ]
+  },
+  {
+    "id": "re-arcana",
+    "title": "Re:ARCANA（リアルカナ）",
+    "author": "りあるかな",
+    "url": "https://re-arcana.com",
+    "tags": [
+      "RPG",
+      "育成",
+      "ダンジョン・ハクスラ",
+      "対戦・協力",
+      "スマホ対応",
+      "FFA・CGIゲーム"
+    ]
+  },
+  {
+    "id": "resuba",
+    "title": "レスバ王",
+    "author": "ぷりけつ",
+    "url": "https://resuba.pochi-games.com/",
+    "tags": [
+      "カードバトル",
+      "対戦",
+      "コレクション"
+    ]
+  },
+  {
+    "id": "reutopia",
+    "title": "リュートピア",
+    "author": "リョウ",
+    "url": "https://reutopia.com/",
+    "tags": [
+      "SRPG",
+      "シミュレーション",
+      "育成",
+      "生産",
+      "取引",
+      "スマホ対応"
+    ]
+  },
+  {
+    "id": "riftria",
+    "title": "REFTRIA",
+    "author": "Nemophila",
+    "url": "https://rpg-reftria.com/",
+    "tags": [
+      "RPG",
+      "育成",
+      "スタミナ制",
+      "テキストベース",
+      "クラフト"
+    ]
+  },
+  {
+    "id": "robolabo",
+    "title": "ロボらぼ",
+    "author": "キカロ",
+    "url": "https://robolabo.site/",
+    "tags": [
+      "ロボット"
+    ]
+  },
+  {
+    "id": "sengoku-hime-ennbu",
+    "title": "戦国姫艶舞",
+    "author": "きたむ",
+    "url": "https://sengoku-hime-ennbu.com/",
+    "tags": [
+      "RPG",
+      "育成",
+      "デッキ編成",
+      "戦国",
+      "レイド",
+      "美少女",
+      "戦国武将"
+    ]
+  },
+  {
+    "id": "shiden",
+    "title": "紫電一閃",
+    "author": "友人K",
+    "url": "https://shiden-issen.com/",
+    "tags": [
+      "戦略",
+      "RPG"
+    ]
+  },
+  {
+    "id": "shinsou-meikyu",
+    "title": "深層迷宮",
+    "author": "ちびこん",
+    "url": "https://d.ge-mu.net/",
+    "tags": [
+      "RPG",
+      "ダンジョン探索",
+      "育成",
+      "協力"
+    ]
+  },
+  {
+    "id": "snapmonster",
+    "title": "スナモン（SnapMonster）",
+    "author": "SnapMonster",
+    "url": "https://snapmonster.io/",
+    "tags": [
+      "モンスター育成",
+      "カードバトル",
+      "対戦",
+      "PvP",
+      "ランキング",
+      "スマホ対応"
+    ]
+  },
+  {
+    "id": "spacejk",
+    "title": "SPACE JK",
+    "author": "FaSPel",
+    "url": "https://sine.f-sp.net/spacejk/",
+    "tags": [
+      "放置",
+      "ドット絵",
+      "収集",
+      "シール帳"
+    ]
+  },
+  {
+    "id": "stitch",
+    "title": "スティッチモンスター",
+    "author": "SPINE",
+    "url": "https://stitchmonster.spines.jp/",
+    "tags": [
+      "RPG",
+      "ツギハギ",
+      "コレクション"
+    ]
+  },
+  {
+    "id": "sutatsuppu",
+    "title": "すたつっぷ",
+    "author": "すたつっぷ運営",
+    "url": "https://ikusei-sutatsuppu.com",
+    "tags": [
+      "育成",
+      "経営",
+      "カード",
+      "トレード",
+      "取引"
+    ],
+    "infoOnly": true
+  },
+  {
+    "id": "unclaimed",
+    "title": "UNCLAIMED",
+    "author": "のすけ",
+    "url": "https://unclaimed-ffa.com/",
+    "tags": [
+      "RPG",
+      "育成",
+      "ダンジョン",
+      "自動戦闘"
+    ]
+  },
+  {
+    "id": "unknown-avatar",
+    "title": "アンノウン・アバター",
+    "author": "ちゃむお",
+    "url": "https://game.unknownavator.app/",
+    "tags": [
+      "RPG",
+      "育成",
+      "アバター",
+      "チャット",
+      "無限成長",
+      "ポチポチ",
+      "iOS",
+      "Android"
+    ]
+  },
+  {
+    "id": "untroddent",
+    "title": "アントロデン",
+    "author": "Frulle.",
+    "url": "https://untroddent.com/",
+    "tags": [
+      "RPG",
+      "ダンジョン",
+      "ギルド",
+      "世界大戦"
+    ]
+  },
+  {
+    "id": "vagrantcrown",
+    "title": "VagrantCrown",
+    "author": "MntZ",
+    "url": "https://vagrant-crown.com/lp",
+    "tags": [
+      "ブラウザRPG",
+      "育成",
+      "スタミナ制",
+      "転職",
+      "ダンジョン",
+      "やりこみ"
+    ]
+  },
+  {
+    "id": "valzeria-adventurers",
+    "title": "ヴァルゼリアの冒険者",
+    "author": "おもち",
+    "url": "https://valzeria.com/",
+    "tags": [
+      "RPG",
+      "FFA",
+      "ブラウザRPG",
+      "テキストベース",
+      "育成"
+    ]
+  }
+]

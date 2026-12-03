@@ -1,0 +1,189 @@
+'use strict';
+const element = (tag, className, value) => {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (value !== undefined) node.textContent = value;
+  return node;
+};
+const byId = id => document.getElementById(id);
+const genres = [
+  ['スポーツ・野球', /スポーツ|野球|競馬|フライト/],
+  ['経営・シミュレーション', /経営|商売|商店|シミュレーション|街づくり|生産|クラフト/],
+  ['カード・クイズ', /カード|ポーカー|クイズ|デッキ/],
+  ['ダンジョン・ハクスラ', /ハクスラ|ダンジョン|ローグ/],
+  ['放置・育成', /放置|育成|モンスター|クリッカー|コレクション|どうぶつ/],
+  ['対戦・協力', /対戦|協力|PvP|レイド|バトル|ギルド/i],
+  ['RPG・冒険', /RPG|冒険|探索|ファンタジー|FFA/i],
+  ['パズル・脳トレ', /パズル|脳トレ|物理/],
+  ['アクション・レース', /アクション|レース|弾幕/],
+  ['音楽・リズム', /音楽|リズム|ダンス/],
+  ['暮らし・おでかけ', /暮らし|コーデ|旅行|おでかけ/],
+  ['バカゲー', /バカゲー/]
+];
+const storageKey = 'gamebank.portal.saved.v1';
+let saved = new Set();
+try {
+  const entries = JSON.parse(localStorage.getItem(storageKey) || '[]');
+  if (Array.isArray(entries)) saved = new Set(entries.filter(id => typeof id === 'string'));
+} catch { /* Favorites remain usable for this visit. */ }
+
+const colors = [
+  ['#c5e5ce','#9ac4a9','⚾'], ['#f4dbc1','#d9b589','🏠'], ['#e0d9ed','#bcb1d1','🃏'],
+  ['#d8d6ed','#b5b1d1','💎'], ['#dfe9b9','#bbc892','🌱'], ['#fac7b6','#dfa795','🛡️'],
+  ['#c4e3d9','#97c3b6','🧭'], ['#e9d7e6','#d2b5cc','🧩'], ['#ffe2ac','#dfc58f','🕹️'],
+  ['#c8dfef','#a8bfd1','🎵'], ['#efdfbf','#d1bf9d','🗺️'], ['#f4d2c3','#ddb7a4','🎪'],
+  ['#d5e1d2','#afc4ad','🎮']
+];
+const suggested = [
+  'c:alchemist','b:146','c:pennant-race-online','c:gilded-hand','b:166','c:megufort','c:nostalgia-shotengai','b:151',
+  'c:petapeta','c:reutopia','b:145','c:arkhomu','c:orb-cascade','b:167','c:megudan','b:168',
+  'c:daikaisen','b:111','c:hero60rpg','c:spacejk','b:165','c:akindo','b:141','c:resuba'
+];
+const editorial = {
+  alchemist:'ペットを育てるか、商人になるか。冒険の合間に仲間とのおしゃべりも楽しめる。',
+  'pennant-race-online':'選手を育ててペナントレースへ。野球チームを率いる楽しさをブラウザで。',
+  'gilded-hand':'手札とレリックを見比べて、次の一手でどこまで得点を伸ばせるか。',
+  megufort:'拾った武器が要塞の火力に。敵の群れに合わせて装備を組み替えよう。',
+  'nostalgia-shotengai':'ものづくりと放置プレイで、レトロな商店街の経営に挑む。',
+  petapeta:'クレーンで集めたシールを交換。コレクションに次の一枚を加えよう。',
+  reutopia:'戦いも、生産も、取引も。自分のペースで役割を見つけるシミュレーションRPG。',
+  arkhomu:'お気に入りのホムンクルスを育て、合成を重ねてダンジョンに挑もう。',
+  'orb-cascade':'物理の動きとビルドの組み合わせを考えるローグライト。',
+  megudan:'ダンジョンから持ち帰った装備で、次の出撃に備えるソロ向けRPG。',
+  daikaisen:'海の上に自分の箱庭を築き、海戦に挑むシミュレーション。',
+  hero60rpg:'次の戦闘までの一分で育成方針を練ろう。短い間隔で遊べるテキストRPG。',
+  spacejk:'ドット絵とシール帳が好きな人へ。少しずつ集める放置コレクション。',
+  akindo:'旅先での生産と商売を楽しむ、商人が主役の冒険。',
+  resuba:'懐かしのネットミームが手札になる、対戦カードゲーム。'
+};
+const sourceStates = Object.freeze({all:'すべて', creators:'クリエイター作品', bank:'GAME BANK作品', saved:'お気に入り'});
+const query = byId('query'), genre = byId('genre'), shelf = byId('shelf');
+let games = [], scope = 'all', limit = 24, filterWarning = '';
+const normalized = value => String(value || '').normalize('NFKC').toLocaleLowerCase('ja').trim();
+function destination(raw, internal = false) {
+  try {
+    const u = new URL(raw, location.origin);
+    if (u.protocol === 'https:' || (internal && u.origin === location.origin && u.protocol === 'http:')) return u.href;
+  } catch { /* Invalid catalog entry. */ }
+  return '';
+}
+function prepare(item, origin) {
+  const isBank = origin === 'bank';
+  const tags = isBank ? [item.category, item.genre].filter(Boolean) : item.tags;
+  const facets = genres.filter(([, regex]) => regex.test(tags.join(' '))).map(([label]) => label);
+  if (!facets.length) facets.push('その他');
+  const author = isBank ? (item.author || 'GAME BANK') : item.author;
+  const blurb = isBank ? item.description : (editorial[item.id] || '');
+  const url = destination(item.url, isBank);
+  if (!url) return null;
+  return {
+    id:(isBank ? 'b:' : 'c:') + item.id, title:item.title, url, author, tags, facets, origin, blurb,
+    thumb:isBank && item.thumbnail?.startsWith('/') ? destination(item.thumbnail, true) : '',
+    emoji:isBank ? item.emoji : '', info:item.infoOnly ? 'https://pochi-games.com/pochi-game/portal/games/' + encodeURIComponent(item.id) : '',
+    keywords:normalized([item.title, author, ...tags, ...facets, blurb].join(' '))
+  };
+}
+function setFavorite(button, game) {
+  const on = saved.has(game.id);
+  button.textContent = on ? '♥' : '♡';
+  button.setAttribute('aria-pressed', String(on));
+  button.setAttribute('aria-label',game.title + (on ? 'をお気に入りから外す' : 'をお気に入りに保存'));
+}
+function link(text, href, className) {
+  const a = element('a', className, text);
+  a.href = href;
+  if (new URL(href, location.origin).origin !== location.origin) {
+    a.target = '_blank'; a.rel = 'noopener noreferrer';
+  }
+  return a;
+}
+function card(game) {
+  const article = element('article','card');
+  const fallback = colors[colors.length - 1];
+  const [sky,speck,icon] = colors[genres.findIndex(([name]) => name === game.facets[0])] || fallback;
+  const art = element('div','art');
+  art.style.setProperty('--sky',sky); art.style.setProperty('--speck',speck);
+  art.setAttribute('aria-hidden','true');
+  art.append(element('span','illustration',game.emoji || icon));
+  if (game.thumb) {
+    const img = element('img','shot');
+    img.alt = ''; img.loading = 'lazy'; img.src = game.thumb;
+    img.addEventListener('error',() => img.remove(),{once:true}); art.append(img);
+  }
+  const favorite = element('button','fav'); favorite.type='button';
+  setFavorite(favorite,game);
+  favorite.addEventListener('click',() => {
+    if (saved.has(game.id)) saved.delete(game.id); else saved.add(game.id);
+    try { localStorage.setItem(storageKey,JSON.stringify([...saved])); } catch { /* Session-only mode. */ }
+    if (scope === 'saved') { paint(); (shelf.querySelector('.fav') || byId('sources').querySelector('[aria-pressed=true]')).focus(); }
+    else setFavorite(favorite,game);
+  });
+  const inner = element('div','card-inner');
+  const heading = element('h3');
+  heading.append(link(game.title, game.info || game.url,'title'));
+  inner.append(element('span','kind',game.origin==='bank'?'GAME BANK作品':'クリエイター作品'),heading,element('p','author',game.author));
+  const detail = game.blurb || game.tags.slice(0,3).map(tag => '#' + tag).join('　');
+  if (detail) inner.append(element('p','blurb',detail));
+  const foot=element('div','card-foot');
+  foot.append(element('span','genre-tag', game.info ? '接続状況を確認中' : game.facets[0]),link(game.info ? '作品情報を見る' : (game.origin==='creators' ? '公式で遊ぶ':'作品を開く'),game.info || game.url,'play'));
+  inner.append(foot);article.append(art, favorite, inner);return article;
+}
+function currentMatches() {
+  const words = normalized(query.value).split(/\s+/).filter(Boolean);
+  return games.filter(game => (scope==='all'||scope===game.origin||(scope==='saved'&&saved.has(game.id))) && (!genre.value||game.facets.includes(genre.value)) && words.every(w => game.keywords.includes(w)));
+}
+function paint() {
+  const matches = currentMatches();
+  const notice = byId('notice');
+  byId('amount').value = matches.length + ' 作品';
+  notice.textContent = filterWarning || (matches.length ? '' : scope==='saved' && !saved.size ? 'カードのハートを押すと、ここにお気に入りが並びます。' : '条件に合う作品がありません。検索語やジャンルを変えてみてください。');
+  notice.hidden = !notice.textContent;
+  shelf.replaceChildren(...matches.slice(0,limit).map(card));
+  byId('clear').hidden = !query.value && !genre.value && scope==='all';
+  const more=byId('more');more.hidden = matches.length <= limit;
+  more.textContent = 'もっと見る（残り' + Math.max(0,matches.length-limit) + '作品）';
+  document.querySelectorAll('[data-scope]').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.scope === scope)));
+}
+function readFilters() {
+  const p = new URLSearchParams(location.search);
+  query.value = p.get('q') || '';
+  genre.value = p.get('genre') || '';
+  if (!genre.value) genre.value = '';
+  const value=p.get('scope');
+  scope=Object.hasOwn(sourceStates,value) ? value : 'all';
+  limit=24;
+}
+function change() {
+  limit=24;
+  const url=new URL(location.href);
+  for (const [k,v] of [['q',query.value.trim()],['genre',genre.value],['scope',scope==='all' ? '' : scope]]) {
+    if (v) url.searchParams.set(k,v); else url.searchParams.delete(k);
+  }
+  history.replaceState(null,'',url);
+  paint();
+}
+async function rows(path) {
+  const response=await fetch(path);
+  if (!response.ok) throw new Error('カタログ取得失敗');
+  const data=await response.json();
+  if (!Array.isArray(data)) throw new Error('カタログ形式エラー');
+  return data;
+}
+async function start() {
+  const [bank,creators] = await Promise.allSettled([rows('/data/games.json'),rows('/portal/creators.json')]);
+  const own=bank.status==='fulfilled' ? bank.value.filter(g => g.listed && g.playable && !g.hidden && g.url).map(g=>prepare(g,'bank')) : [];
+  const other=creators.status==='fulfilled' ? creators.value.map(g=>prepare(g,'creators')) : [];
+  const order=new Map(suggested.map((id,index)=>[id,index]));
+  games=[...own,...other].filter(Boolean).sort((a,b)=>(order.get(a.id)??999)-(order.get(b.id)??999) || a.title.localeCompare(b.title,'ja'));
+  if (bank.status==='rejected'||creators.status==='rejected') filterWarning = '一部の作品を読み込めませんでした。ページを再読み込みしてください。';
+  for (const name of [...genres.map(([name])=>name),'その他']) if (games.some(g=>g.facets.includes(name))) genre.add(new Option(name,name));
+  readFilters(); paint();
+}
+byId('filters').addEventListener('submit',e=>{ e.preventDefault();change(); });
+query.addEventListener('input',change);genre.addEventListener('change',change);
+byId('sources').addEventListener('click',e=>{const b=e.target.closest('[data-scope]');if (b) {scope=b.dataset.scope;change();}});
+byId('clear').addEventListener('click',()=>{query.value='';genre.value='';scope='all';change();query.focus();});
+byId('saved-link').addEventListener('click',e=>{e.preventDefault();scope='saved';query.value='';genre.value='';change();byId('discover').scrollIntoView();});
+byId('more').addEventListener('click',()=>{const previous=limit;limit +=24;paint();shelf.children[previous]?.querySelector('a')?.focus({preventScroll:true});});
+window.addEventListener('popstate',()=>{readFilters();paint();});
+start().catch(()=>{byId('notice').hidden=false;byId('notice').textContent='作品を読み込めませんでした。再読み込みしてください。';});
