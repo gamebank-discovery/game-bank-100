@@ -65,6 +65,8 @@ const sourceStates = Object.freeze({all:'すべて', latest:'今回の追加', w
 const query = byId('query'), genre = byId('genre'), shelf = byId('shelf');
 const place = byId('place'), language = byId('lang');
 let games = [], scope = 'all', limit = 24, filterWarning = '';
+let collection = null, remainingParts = [], unreadCount = 0, reading = false;
+const unavailableParts = [];
 const normalized = value => String(value || '').normalize('NFKC').toLocaleLowerCase('ja').trim();
 function destination(raw, internal = false) {
   try {
@@ -155,15 +157,53 @@ function currentMatches() {
 function paint() {
   const matches = currentMatches();
   const notice = byId('notice');
-  byId('amount').value = matches.length + ' 作品';
-  notice.textContent = filterWarning || (matches.length ? '' : scope==='saved' && !saved.size ? 'カードのハートを押すと、ここにお気に入りが並びます。' : '条件に合う作品がありません。検索語やジャンルを変えてみてください。');
+  const view = collectionView();
+  const total = matches.length + (view.all ? unreadCount : 0);
+  const scanning = view.search && unreadCount > 0;
+  byId('amount').value = (scanning ? '検索中…' : total + ' 作品');
+  notice.textContent = filterWarning || (scanning ? '公開カタログを検索しています…' : matches.length || total ? '' : scope==='saved' && !saved.size ? 'カードのハートを押すと、ここにお気に入りが並びます。' : '条件に合う作品がありません。検索語やジャンルを変えてみてください。');
   notice.hidden = !notice.textContent;
   shelf.replaceChildren(...matches.slice(0,limit).map(card));
   byId('clear').hidden = !query.value && !genre.value && !place.value && !language.value && scope==='all';
   byId('world-note').hidden = !(scope==='world' || scope==='latest' || place.value || language.value);
-  const more=byId('more');more.hidden = matches.length <= limit;
-  more.textContent = 'もっと見る（残り' + Math.max(0,matches.length-limit) + '作品）';
+  const more=byId('more');more.hidden = total <= limit || (matches.length < limit && unreadCount > 0);
+  more.textContent = 'もっと見る（残り' + Math.max(0,total-limit) + '作品）';
   document.querySelectorAll('[data-scope]').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.scope === scope)));
+  if (view.search || (view.all && matches.length < limit)) loadParts();
+}
+function collectionView() {
+  if (!collection || scope==='bank' || scope==='creators' || (place.value && place.value!=='国際オンライン') || language.value) {
+    return {all:false, search:false};
+  }
+  if (scope==='saved') {
+    const known = new Set(games.filter(g=>saved.has(g.id)).map(g=>g.id));
+    return {all:false, search:[...saved].some(id=>id.startsWith('w:') && !known.has(id))};
+  }
+  const search = Boolean(query.value.trim() || genre.value);
+  return {all:!search, search};
+}
+async function readPart(part) {
+  const entries = await rows('/portal/collections/'+part.file);
+  if (entries.length!==part.count) throw new Error('カタログ件数エラー');
+  return entries.map(([id,title,author,address,eventIndex,tagIds,cover])=>{
+    const tags = tagIds.map(index=>collection.tags[index]);
+    return prepare({id, title, author, url:'https://'+address, tags:tags.length ? tags : ['ブラウザゲーム'],
+      cover:cover ? 'https://img.itch.zone/'+cover : ''}, 'world', collection.events[eventIndex], true);
+  }).filter(Boolean);
+}
+async function loadParts() {
+  if (reading || !remainingParts.length) return;
+  reading=true;
+  const batch=remainingParts.splice(0,collectionView().search ? 4 : 1);
+  const results=await Promise.allSettled(batch.map(readPart));
+  results.forEach((result,index)=>{
+    unreadCount-=batch[index].count;
+    if (result.status==='fulfilled') games.push(...result.value);
+    else unavailableParts.push(batch[index]);
+  });
+  if (unavailableParts.length) filterWarning='一部の作品を取得できませんでした。ページを再読み込みしてください。';
+  reading=false;
+  paint();
 }
 function readFilters() {
   const p = new URLSearchParams(location.search);
@@ -197,8 +237,7 @@ async function rows(path) {
 }
 async function worldCatalog() {
   const data = await readJson('/portal/world.json');
-  const latest = new Set(data.latestIds || []);
-  return data.games.map(item => prepare(item, 'world', data.events[item.event], latest.has(item.id))).filter(Boolean);
+  return data.games.map(item => prepare(item, 'world', data.events[item.event])).filter(Boolean);
 }
 function addWorldFilters(world) {
   const regions = new Map();
@@ -219,16 +258,21 @@ function addWorldFilters(world) {
   for (const value of [...languages].sort((a,b)=>a.localeCompare(b,'ja'))) language.add(new Option(value,value));
 }
 async function start() {
-  const [bank,creators,international] = await Promise.allSettled([rows('/data/games.json'),rows('/portal/creators.json'),worldCatalog()]);
+  const [bank,creators,international,more] = await Promise.allSettled([rows('/data/games.json'),rows('/portal/creators.json'),worldCatalog(),readJson('/portal/collections/index.json')]);
+  if (more.status==='fulfilled') {
+    collection=more.value;
+    remainingParts=[...collection.parts];
+    unreadCount=collection.total;
+  }
   const own=bank.status==='fulfilled' ? bank.value.filter(g => g.listed && g.playable && !g.hidden && g.url).map(g=>prepare(g,'bank')) : [];
   const other=creators.status==='fulfilled' ? creators.value.map(g=>prepare(g,'creators')) : [];
   const world = international.status==='fulfilled' ? international.value : [];
   const firstPicks = suggested.flatMap((id,i) => world[i] ? [world[i].id,id] : [id]);
   const order = new Map(firstPicks.map((id,i)=>[id,i]));
   games=[...own,...other,...world].filter(Boolean).sort((a,b)=>(order.get(a.id)??order.size)-(order.get(b.id)??order.size) || a.title.localeCompare(b.title,'ja'));
-  addWorldFilters(world);
-  if ([bank,creators,international].some(result => result.status==='rejected')) filterWarning = '一部の作品を読み込めませんでした。ページを再読み込みしてください。';
-  for (const name of [...genres.map(([name])=>name),'その他']) if (games.some(g=>g.facets.includes(name))) genre.add(new Option(name,name));
+  addWorldFilters(collection ? [...world, {event:collection.events[0], languages:[]}] : world);
+  if ([bank,creators,international,more].some(result => result.status==='rejected')) filterWarning = '一部の作品を読み込めませんでした。ページを再読み込みしてください。';
+  for (const name of [...genres.map(([name])=>name),'その他']) if (collection || games.some(g=>g.facets.includes(name))) genre.add(new Option(name,name));
   readFilters(); paint();
 }
 byId('filters').addEventListener('submit',e=>{ e.preventDefault();change(); });
