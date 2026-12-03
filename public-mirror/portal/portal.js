@@ -61,7 +61,7 @@ const editorial = {
   akindo:'旅先での生産と商売を楽しむ、商人が主役の冒険。',
   resuba:'懐かしのネットミームが手札になる、対戦カードゲーム。'
 };
-const sourceStates = Object.freeze({all:'すべて', world:'世界のゲーム', creators:'ポチゲー掲載作', bank:'GAME BANK作品', saved:'お気に入り'});
+const sourceStates = Object.freeze({all:'すべて', latest:'今回の追加', world:'世界のゲーム', creators:'ポチゲー掲載作', bank:'GAME BANK作品', saved:'お気に入り'});
 const query = byId('query'), genre = byId('genre'), shelf = byId('shelf');
 const place = byId('place'), language = byId('lang');
 let games = [], scope = 'all', limit = 24, filterWarning = '';
@@ -73,7 +73,7 @@ function destination(raw, internal = false) {
   } catch { /* Invalid catalog entry. */ }
   return '';
 }
-function prepare(item, origin, event = null) {
+function prepare(item, origin, event = null, isNew = false) {
   const isBank = origin === 'bank';
   const tags = isBank ? [item.category, item.genre].filter(Boolean) : item.tags;
   const facets = genres.filter(([, regex]) => regex.test(tags.join(' '))).map(([label]) => label);
@@ -85,7 +85,7 @@ function prepare(item, origin, event = null) {
   if (!url) return null;
   return {
     id:({bank:'b:',creators:'c:',world:'w:'})[origin] + item.id, title:item.title, url, author, tags, facets, origin, blurb,
-    event, languages,
+    event, languages, isNew,
     thumb:event && item.cover?.startsWith('https://img.itch.zone/') ? item.cover : isBank && item.thumbnail?.startsWith('/') ? destination(item.thumbnail, true) : '',
     emoji:isBank ? item.emoji : '', info:item.infoOnly ? 'https://pochi-games.com/pochi-game/portal/games/' + encodeURIComponent(item.id) : '',
     keywords:normalized([item.title, author, ...tags, ...facets, blurb, event?.country, event?.region, event?.name, ...languages].join(' '))
@@ -146,7 +146,7 @@ function card(game) {
 function currentMatches() {
   const words = normalized(query.value).split(/\s+/).filter(Boolean);
   return games.filter(game => {
-    const inScope = scope === 'all' || scope === game.origin || (scope === 'saved' && saved.has(game.id));
+    const inScope = scope === 'all' || scope === game.origin || (scope === 'latest' && game.isNew) || (scope === 'saved' && saved.has(game.id));
     const inPlace = !place.value || game.event?.country === place.value || game.event?.region === place.value;
     return inScope && inPlace && (!genre.value || game.facets.includes(genre.value)) &&
       (!language.value || game.languages.includes(language.value)) && words.every(w => game.keywords.includes(w));
@@ -160,7 +160,7 @@ function paint() {
   notice.hidden = !notice.textContent;
   shelf.replaceChildren(...matches.slice(0,limit).map(card));
   byId('clear').hidden = !query.value && !genre.value && !place.value && !language.value && scope==='all';
-  byId('world-note').hidden = !(scope==='world' || place.value || language.value);
+  byId('world-note').hidden = !(scope==='world' || scope==='latest' || place.value || language.value);
   const more=byId('more');more.hidden = matches.length <= limit;
   more.textContent = 'もっと見る（残り' + Math.max(0,matches.length-limit) + '作品）';
   document.querySelectorAll('[data-scope]').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.scope === scope)));
@@ -197,7 +197,8 @@ async function rows(path) {
 }
 async function worldCatalog() {
   const data = await readJson('/portal/world.json');
-  return data.games.map(item => prepare(item, 'world', data.events[item.event])).filter(Boolean);
+  const latest = new Set(data.latestIds || []);
+  return data.games.map(item => prepare(item, 'world', data.events[item.event], latest.has(item.id))).filter(Boolean);
 }
 function addWorldFilters(world) {
   const regions = new Map();
@@ -211,7 +212,7 @@ function addWorldFilters(world) {
   for (const [region,countries] of [...regions].sort(([a],[b]) => a.localeCompare(b,'ja'))) {
     const group = document.createElement('optgroup');
     group.label = region;
-    group.append(new Option(region+'全体',region));
+    if (!countries.has(region)) group.append(new Option(region+'全体',region));
     for (const country of [...countries].sort((a,b)=>a.localeCompare(b,'ja'))) group.append(new Option(country,country));
     place.append(group);
   }
@@ -233,7 +234,7 @@ async function start() {
 byId('filters').addEventListener('submit',e=>{ e.preventDefault();change(); });
 query.addEventListener('input',change);genre.addEventListener('change',change);
 for (const control of [place,language]) control.addEventListener('change',()=>{
-  if (control.value && !['world','all','saved'].includes(scope)) scope='world';
+  if (control.value && !['world','all','latest','saved'].includes(scope)) scope='world';
   change();
 });
 byId('sources').addEventListener('click',e=>{const b=e.target.closest('[data-scope]');if (b) {scope=b.dataset.scope;if (scope==='creators' || scope==='bank') {place.value='';language.value='';}change();}});
