@@ -10,3 +10,6 @@
 .world-filters{flex-wrap:wrap}.world-filters .search{flex:1 1 260px}.world-filters .select-box{max-width:100%}
 .world-note{margin:0 0 16px;font-size:.88rem;color:var(--muted)}.jam-link{color:#406553;font-size:.82rem;text-decoration:underline;text-underline-offset:3px;line-height:1.5;margin:0 0 8px;overflow-wrap:anywhere}.game-lang{font-size:.8rem;color:var(--muted);margin:0 0 8px}.author{overflow-wrap:anywhere}.card-foot .play{font-size:.84rem}
 @media(max-width:700px){.world-filters{display:grid;grid-template-columns:1fr 1fr;gap:7px}.world-filters .search{grid-column:1/-1}.world-filters .select-box{min-width:0}.world-filters .select-box select{font-size:.9rem}.world-filters .reset{text-align:left}.card-foot .play{line-height:1.4}}
+
+.portal-actions{display:flex;align-items:baseline;gap:.35rem 1.2rem;flex-wrap:wrap}.new-link{color:#deedbc;text-decoration:underline;text-underline-offset:4px;font-weight:700;font-size:.91rem}
+@media(max-width:700px){.mast-inner{height:auto;min-height:66px;gap:8px;flex-wrap:wrap;padding-block:10px}.mast-inner nav{flex-wrap:wrap;gap:.25rem .7rem}.new-link{font-size:.8rem}}
